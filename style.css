@@ -1,0 +1,246 @@
+/* Layout dasar */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-image: url(image.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+
+/* ===== HEADER IMAGE ===== */
+.header-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: #b3ff9e;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    padding: 15px 25px;
+    display: block;
+    color: #452829;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    background: rgba(0, 0, 0, 0.20);
+}
+
+
+/* DROPDOWN */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+
+    background: #b3ff9e;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-radius: 0 0 8px 8px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease;
+}
+
+.dropdown:hover .dropdown-menu {
+    max-height: 300px;
+    opacity: 1;
+}
+
+.container {
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px;
+    background: #b3ff9e;
+    color: #452829;
+    border-radius: 10px;
+    font-size: large;
+}
+
+.glass-title {
+    text-align: center;
+    padding: 12px 20px;
+    margin-top: 0;
+    font-size: 26px;
+    font-weight: bold;
+
+    /* Efek kaca */
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+}
+
+/* ===== 2 COLUMN ===== */
+.container-2col {
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    background: #b3ff9e;
+    color: #452829;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.row-2col {
+    display: flex;
+    gap: 20px;
+}
+
+/* KOLOM */
+.col-equal {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    /* SHADOW RINGAN */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    /* ANIMASI */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* HOVER EFFECT KOLOM */
+.col-equal:hover {
+    transform: translateY(-5px);
+    /* naik sedikit */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* GAMBAR DI KOLOM */
+.col-img-2 {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+
+    border: 2px solid rgba(255, 255, 255, 0.4);
+
+    transition: transform 0.25s ease;
+}
+
+/* Hover gambar (optional tambahan) */
+.col-img-2:hover {
+    transform: scale(1.04);
+}
+
+/* Judul */
+.col-equal h3 {
+    margin-top: 0;
+    color: #452829;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .row-2col {
+        flex-direction: column;
+    }
+}
+
+a:link {
+    color: #452829;
+}
+
+a:visited {
+    color: #534741;
+}
+
+/* ===== 2 COLUMN 75/25 ===== */
+.container-2col {
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+    background: #b3ff9e;
+    color: #452829;
+    border-radius: 10px;
+}
+
+.row-2col {
+    display: flex;
+    gap: 20px;
+}
+
+/* KONTEN UTAMA (75%) */
+.col-main {
+    width: 75%;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* SIDEBAR (25%) */
+.col-sidebar {
+    width: 25%;
+    height: fit-content;
+
+    background: rgba(255, 255, 255, 0.15);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    /* STICKY */
+    position: sticky;
+    top: 20px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* LIST SIDEBAR */
+.side-list {
+    padding-left: 15px;
+}
+
+.side-list li {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .row-2col {
+        flex-direction: column;
+    }
+
+    .col-main,
+    .col-sidebar {
+        width: 100%;
+        position: static;
+        /* matikan sticky di HP */
+    }
+}
